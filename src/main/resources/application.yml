@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: growai-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/growai_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: root
+    password: your_mysql_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+server:
+  port: 8080
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: your_super_secret_key_here_for_signing_tokens
+  expire: 604800000 # 7天 (毫秒)
+
+# AI 配置示例 (根据实际 SDK 调整)
+ai:
+  qwen:
+    api-key: your_qwen_api_key
+    endpoint: https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation
